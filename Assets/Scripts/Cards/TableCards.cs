@@ -224,6 +224,7 @@ public class TableCards : MonoBehaviour
         cardTransform.localRotation = flippedStartRotation;
         
         yield return RotateCardCoroutine(halfDuration, cardTransform, flippedStartRotation, startRotation);
+        CardEffects.PlaySoundEffects(cardDisplay.GetCardInstance(), false, false);
     }
 
     private static IEnumerator RotateCardCoroutine(float duration, Transform card,
@@ -333,6 +334,7 @@ public class TableCards : MonoBehaviour
         CardEffects.SetVisualEffects(newCardInstance, isHidden, false, false);
         
         AudioManagerFMOD.Play(AudioEvent.sfxDeal);
+        if (!isHidden) CardEffects.PlaySoundEffects(newCardInstance, false, false);
         
         if(newCardInstance.cardData.suit == Card.Suit.Tarot) 
             AudioManagerFMOD.Play(AudioEvent.sfxTarotCard);

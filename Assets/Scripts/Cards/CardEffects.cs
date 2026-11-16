@@ -167,25 +167,14 @@ public static class CardEffects
     
     public static void SetVisualEffects(CardInstance cardInstance, bool isHidden, bool countAlcohol, bool countScissors)
     {
-        bool isNegative = IsCardNegative(cardInstance.cardData);
-        if (isNegative) AudioManagerFMOD.Play(AudioEvent.sfxNegativeCard); //Might not be the right place to place audio events for card effects. We need to only check when a card is dealt/flipped
-        
-        bool isColorSwapped = IsColorSwapped(cardInstance.cardData);
-        
-        bool isDoubledOnce = IsCardDoubled(cardInstance.cardData) || (countAlcohol && AlcoholItem.isAlcoholActive);
-        if (isDoubledOnce) AudioManagerFMOD.Play(AudioEvent.sfxDoubledCard);
-        
-        bool isDoubledTwice = IsCardDoubled(cardInstance.cardData) && (countAlcohol && AlcoholItem.isAlcoholActive);
-        if (isDoubledTwice) AudioManagerFMOD.Play(AudioEvent.sfxDoubleDoubleCard);
-        
-        bool isCutOnce = IsCardHalved(cardInstance.cardData) || (countScissors && IsCardCut(cardInstance));
-        if (isCutOnce) AudioManagerFMOD.Play(AudioEvent.sfxCutCard);
-        
-        bool isCutTwice = IsCardHalved(cardInstance.cardData) && (countScissors && IsCardCut(cardInstance));
-        if(isCutTwice) AudioManagerFMOD.Play(AudioEvent.sfxCutCutCard);
+        var isNegative = IsCardNegative(cardInstance.cardData);
+        var isColorSwapped = IsColorSwapped(cardInstance.cardData);
+        var isDoubledOnce = IsCardDoubled(cardInstance.cardData) || (countAlcohol && AlcoholItem.isAlcoholActive);
+        var isDoubledTwice = IsCardDoubled(cardInstance.cardData) && (countAlcohol && AlcoholItem.isAlcoholActive);
+        var isCutOnce = IsCardHalved(cardInstance.cardData) || (countScissors && IsCardCut(cardInstance));
+        var isCutTwice = IsCardHalved(cardInstance.cardData) && (countScissors && IsCardCut(cardInstance));
         
         var display = cardInstance.displayComponent;
-
         display?.SetHidden(isHidden);
         display?.SetNegativeVisual(isNegative);
         display?.SetColorSwapVisual(isColorSwapped);
@@ -194,7 +183,24 @@ public static class CardEffects
         display?.SetCutOnceVisual(isCutOnce);
         display?.SetCutTwiceVisual(isCutTwice);
     }
-    
+
+    public static void PlaySoundEffects(CardInstance cardInstance, bool countAlcohol, bool countScissors)
+    {
+        var isNegative = IsCardNegative(cardInstance.cardData);
+        var isDoubledOnce = IsCardDoubled(cardInstance.cardData) || (countAlcohol && AlcoholItem.isAlcoholActive);
+        var isDoubledTwice = IsCardDoubled(cardInstance.cardData) && (countAlcohol && AlcoholItem.isAlcoholActive);
+        
+        // TODO: move to scissors item script?
+        var isCutOnce = IsCardHalved(cardInstance.cardData) || (countScissors && IsCardCut(cardInstance));
+        var isCutTwice = IsCardHalved(cardInstance.cardData) && (countScissors && IsCardCut(cardInstance));
+        
+        if (isNegative) AudioManagerFMOD.Play(AudioEvent.sfxNegativeCard);
+        if (isDoubledOnce) AudioManagerFMOD.Play(AudioEvent.sfxDoubledCard);
+        if (isDoubledTwice) AudioManagerFMOD.Play(AudioEvent.sfxDoubleDoubleCard);
+        if (isCutTwice) AudioManagerFMOD.Play(AudioEvent.sfxCutCutCard);
+        if (isCutOnce) AudioManagerFMOD.Play(AudioEvent.sfxCutCard);
+    }
+
     #endregion
 
     public static void Reset()
